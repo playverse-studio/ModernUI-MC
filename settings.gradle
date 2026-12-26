@@ -24,15 +24,25 @@ pluginManagement {
         }
         gradlePluginPortal()
     }
+    resolutionStrategy {
+        eachPlugin {
+            // Loom 1.7 does not support the Gradle version of the build that includes this one.
+            if (gradle.parent != null && requested.id.id == 'dev.architectury.loom') {
+                useVersion('1.11-SNAPSHOT')
+            }
+        }
+    }
 }
 
 rootProject.name = 'ModernUI-MC'
 
 include 'common'
 
-include 'forge'
-project(':forge').name = "ModernUI-Forge"
-include 'neoforge'
-project(':neoforge').name = "ModernUI-NeoForge"
+if (gradle.parent == null) {
+    include 'forge'
+    project(':forge').name = "ModernUI-Forge"
+    include 'neoforge'
+    project(':neoforge').name = "ModernUI-NeoForge"
+}
 include 'fabric'
 project(':fabric').name = "ModernUI-Fabric"
